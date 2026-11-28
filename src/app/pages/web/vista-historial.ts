@@ -107,7 +107,7 @@ const METRICA: Record<string, string> = { clics: 'clics de Google', impresiones:
     :host { display: flex; flex-direction: column; gap: var(--gap); }
     .sum { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
     @media (min-width: 768px) { .sum { grid-template-columns: repeat(5, minmax(0, 1fr)); } }
-    .s { display: flex; flex-direction: column; gap: 2px; padding: 14px; border-radius: var(--radius-card); background: var(--card); border: 1px solid var(--border); border-top: 4px solid var(--sec-historial); }
+    .s { display: flex; flex-direction: column; gap: 2px; padding: 14px; border-radius: var(--radius-card); background: var(--card); border: 1px solid var(--border); }
     .s.ok { border-top-color: var(--up); } .s.bad { border-top-color: var(--down); }
     .v { font-size: 28px; }
     .gh p { margin: 0 0 8px; line-height: 1.5; }

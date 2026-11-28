@@ -64,7 +64,7 @@ import { SinConectar } from '../../shared/sin-conectar';
   `,
   styles: `
     :host { display: flex; flex-direction: column; gap: var(--gap); }
-    .cfg { display: flex; flex-direction: column; gap: 10px; border-top: 4px solid var(--sec-anuncios); }
+    .cfg { display: flex; flex-direction: column; gap: 10px; }
     .cfg p { margin: 0; line-height: 1.5; }
     .campos { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 10px; }
     label { display: flex; flex-direction: column; gap: 6px; font-size: 13px; font-weight: 600; }

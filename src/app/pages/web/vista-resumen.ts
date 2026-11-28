@@ -51,7 +51,7 @@ const VEREDICTO: Record<string, string> = { funciono: 'Funcionó', sin_efecto: '
         <li><a [routerLink]="['/web', site(), 'google']"><span class="small muted">Posición media</span><strong class="num">{{ d.actual.posicion ? coma(d.actual.posicion) : '—' }}</strong></a></li>
         <li><a [routerLink]="['/web', site(), 'google']"><span class="small muted">Clics desde Google</span><strong class="num">{{ fmt(d.actual.clics) }}</strong></a></li>
         <li><a [routerLink]="['/web', site(), 'anuncios']"><span class="small muted">Anuncios</span><strong>{{ extra.ads()[site()]?.tope_diario != null ? extra.ads()[site()]!.tope_diario + ' €/día' : 'Sin conectar' }}</strong></a></li>
-        <li><span class="small muted">Central de Solicitudes</span><strong>{{ extra.central()?.conectado ? extra.central()!.porWeb[site()]?.ult28 + ' en 28 días' : 'Sin conectar' }}</strong></li>
+        <li><div><span class="small muted">Central de Solicitudes</span><strong>{{ extra.central()?.conectado ? extra.central()!.porWeb[site()]?.ult28 + ' en 28 días' : 'Sin conectar' }}</strong></div></li>
       </ul>
 
       <section class="bloque">
@@ -101,7 +101,7 @@ const VEREDICTO: Record<string, string> = { funciono: 'Funcionó', sin_efecto: '
     .lectura { grid-column: 1 / -1; margin: 12px 0 0; line-height: 1.5; color: var(--muted); max-width: 72ch; }
     @media (max-width: 560px) { .embudo { grid-template-columns: 1fr; } .sep { transform: rotate(90deg); padding: 0; margin-left: 6px; } }
     .estado { list-style: none; margin: 6px 0 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
-    .estado li > *, .estado li { display: flex; flex-direction: column; gap: 2px; padding: 12px 4px; color: var(--text); text-decoration: none; min-height: 44px; }
+    .estado li > * { display: flex; flex-direction: column; gap: 2px; padding: 12px 4px; color: var(--text); text-decoration: none; min-height: 44px; }
     .estado strong { font-size: 18px; }
     .bloque { padding: 18px 0 4px; }
     .bh { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 6px 16px; margin-bottom: 10px; }

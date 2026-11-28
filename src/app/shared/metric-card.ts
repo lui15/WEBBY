@@ -65,10 +65,10 @@ import { IonIcon } from '@ionic/angular';
     .mc {
       height: 100%; display: flex; flex-direction: column; gap: 6px; padding: 16px; border-radius: var(--radius-card);
       background: var(--card); border: 1px solid var(--border); color: var(--text); text-decoration: none;
-      border-top: 4px solid var(--c); min-height: 44px;
+      min-height: 44px;
     }
-    a.mc { cursor: pointer; transition: transform .15s ease, box-shadow .15s ease; }
-    a.mc:hover { transform: translateY(-2px); box-shadow: 0 8px 24px rgb(0 0 0 / 0.08); }
+    a.mc { cursor: pointer; transition: border-color .15s ease; }
+    a.mc:hover { border-color: var(--c); }
     .top { display: flex; align-items: center; gap: 8px; }
     .ico { width: 32px; height: 32px; border-radius: 10px; display: grid; place-items: center; background: var(--s); color: var(--c); font-size: 18px; flex: none; }
     .lbl { flex: 1; min-width: 0; font-size: 13px; font-weight: 600; color: var(--muted); }

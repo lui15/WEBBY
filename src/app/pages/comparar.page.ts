@@ -143,6 +143,7 @@ function mes(d: WebDatos): { ahora: number; antes: number } {
     .nota { margin: 8px 0 0; }
 
     @media (max-width: 900px) {
+      .cab.web, .cab.total { border-top-width: 4px; }
       .marcador { grid-template-columns: repeat(2, minmax(0, 1fr)); }
       .cab.vacia { display: none; }
       .cab { min-height: 64px; padding: 12px 14px; border-top-width: 6px; }
