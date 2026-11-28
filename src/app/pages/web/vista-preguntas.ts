@@ -14,21 +14,13 @@ const EN_WEB: Record<string, string> = { si: 'Ya está en tu web', no: 'No está
   imports: [SinConectar],
   template: `
     @let p = extra.preguntas()[site()];
-    <section class="card top">
-      <div>
-        <h2 class="card-title">Respuestas listas para tu web</h2>
-        <p class="small muted">Preguntas reales que la gente hace en Google sobre tu servicio, con una respuesta natural y precios orientativos de Madrid.
-          @if (p) { Preparadas {{ ago(p.actualizado) }}. }</p>
-      </div>
-      <button type="button" class="btn" (click)="analizar()" [disabled]="!!extra.analizando()">
-        {{ extra.analizando() === site() ? 'Preparando… (1-2 minutos)' : 'Preparar ahora' }}
-      </button>
-      @if (msg()) { <p class="small err" role="status">{{ msg() }}</p> }
-    </section>
+    <div class="bh">
+      <h2>Lo que pregunta la gente</h2>
+      <span class="small muted">Preguntas reales en Google, con una respuesta lista para tu web. @if (p) { Preparadas {{ ago(p.actualizado) }}. }</span>
+    </div>
 
     @if (!p) {
-      <app-sin-conectar tipo="sin_datos" color="--sec-preguntas" soft="--sec-preguntas-soft" titulo="Aún no hay respuestas preparadas"
-        motivo="Se preparan cada lunes o al pulsar «Preparar ahora»." />
+      <p class="muted">Las respuestas se preparan cada lunes, junto con la competencia (o al pulsar «Analizar ahora» arriba).</p>
     } @else {
       @for (q of p.datos.preguntas; track $index) {
         <article class="card qa">
@@ -44,7 +36,7 @@ const EN_WEB: Record<string, string> = { si: 'Ya está en tu web', no: 'No está
       <section class="card">
         <div class="card-head"><h2 class="card-title">Código FAQPage para Google</h2>
           <button type="button" class="btn-link small" (click)="copiar(faq())">Copiar código</button></div>
-        <p class="small muted">Pégalo en la página donde publiques estas preguntas (o pide a Desarrollo que lo haga con una propuesta). Ayuda a que Google muestre tus respuestas.</p>
+        <p class="small muted">Pégalo en la página donde publiques estas preguntas. Ayuda a que Google muestre tus respuestas.</p>
         <pre class="code">{{ faq() }}</pre>
       </section>
     }
@@ -69,10 +61,8 @@ const EN_WEB: Record<string, string> = { si: 'Ya está en tu web', no: 'No está
   `,
   styles: `
     :host { display: flex; flex-direction: column; gap: var(--gap); }
-    .top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; border-top: 4px solid var(--sec-preguntas); }
-    .top > div { flex: 1 1 280px; }
-    .top p { margin: 4px 0 0; line-height: 1.5; }
-    .err { flex-basis: 100%; margin: 0; }
+    .bh { display: flex; flex-direction: column; gap: 4px; margin-top: 18px; }
+    .bh h2 { margin: 0; font-family: var(--font-title); font-size: 21px; }
     .qa { display: flex; flex-direction: column; gap: 6px; }
     .meta { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
     .e-si { background: var(--soft-green); color: var(--up); }

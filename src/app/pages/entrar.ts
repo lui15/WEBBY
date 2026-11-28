@@ -224,7 +224,7 @@ export class EntrarPage {
   protected readonly paso = signal<Paso>('entrar');
 
   private entrarEnWebby(): void {
-    this.router.navigateByUrl('/inicio', { replaceUrl: true });
+    this.router.navigateByUrl('/', { replaceUrl: true });
   }
 
   protected async conHuella(): Promise<void> {

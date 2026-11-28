@@ -3,6 +3,7 @@ import { IonIcon } from '@ionic/angular';
 import { SiteId } from '../../core/models';
 import { SupabaseService } from '../../core/supabase.service';
 import { WebExtraService } from '../../core/web-extra.service';
+import { promptDeshacer } from '../../core/recomendaciones';
 
 interface Cambio {
   id: string; fecha: string; tipo: string; categoria: string | null; titulo: string; detalle: string | null; objetivo: string | null;
@@ -85,9 +86,10 @@ const METRICA: Record<string, string> = { clics: 'clics de Google', impresiones:
           @if (c.commit_sha && !c.revertido_por && c.tipo === 'commit') {
             @if (confirmar() === c.id) {
               <div class="conf" role="alert">
-                <p class="small">Se abrirá un Pull Request en GitHub que deshace este cambio. No se publica hasta que lo fusiones. ¿Seguro?</p>
-                <button type="button" class="btn" (click)="confirmar.set(null)">No</button>
-                <button type="button" class="btn danger" (click)="deshacer(c)">Sí, deshacer</button>
+                <p class="small">Copia este prompt y pégalo en Claude: deshará el cambio en tu proyecto, te enseñará el resultado y lo subirá a GitHub cuando le digas que sí.</p>
+                <pre class="prompt">{{ prompt(c) }}</pre>
+                <button type="button" class="btn" (click)="confirmar.set(null)">Cerrar</button>
+                <button type="button" class="btn danger" (click)="copiar(prompt(c))">Copiar prompt para Claude</button>
               </div>
             } @else {
               <button type="button" class="btn-link undo" (click)="confirmar.set(c.id)"><ion-icon name="arrow-undo-outline" aria-hidden="true" /> Deshacer</button>
@@ -130,6 +132,7 @@ const METRICA: Record<string, string> = { clics: 'clics de Google', impresiones:
     .conf { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; padding: 10px 12px; border-radius: 14px; background: color-mix(in srgb, var(--down) 10%, var(--card)); }
     .conf p { flex-basis: 100%; margin: 0; }
     .danger { background: var(--down); border-color: var(--down); color: #fff; }
+    .prompt { flex-basis: 100%; margin: 0; padding: 12px; border-radius: 12px; background: var(--bg); font-family: var(--font-mono); font-size: 12px; white-space: pre-wrap; }
   `,
 })
 export class VistaHistorial {
@@ -182,10 +185,5 @@ export class VistaHistorial {
   protected async copiar(t: string): Promise<void> {
     try { await navigator.clipboard.writeText(t); this.msg.set('Copiado.'); } catch { this.msg.set('No se pudo copiar: selecciónalo a mano.'); }
   }
-  protected async deshacer(c: Cambio): Promise<void> {
-    this.confirmar.set(null);
-    const err = await this.extra.deshacer(c.id);
-    this.msg.set(err ?? 'Pedido. En unos minutos tendrás en GitHub un Pull Request que deshace el cambio.');
-    await this.cargar(this.site());
-  }
+  protected prompt(c: Cambio): string { return promptDeshacer(this.site(), c.commit_sha ?? '', c.titulo); }
 }

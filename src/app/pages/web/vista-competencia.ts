@@ -3,19 +3,21 @@ import { timeAgo } from '../../core/format';
 import { SiteId } from '../../core/models';
 import { WebExtraService } from '../../core/web-extra.service';
 import { SinConectar } from '../../shared/sin-conectar';
+import { RivalesFirecrawl } from './rivales-firecrawl';
+import { VistaPreguntas } from './vista-preguntas';
 
 const CONOCIDOS: Record<SiteId, string[]> = { armamuebles: [], mudanzas: ['Mudanza 24'], obralocal: ['Habitissimo'] };
 const TIENE: Record<string, string> = { si: 'Sí', no: 'No', parcial: 'A medias', no_se: '¿?' };
 
 @Component({
   selector: 'app-vista-competencia',
-  imports: [SinConectar],
+  imports: [SinConectar, VistaPreguntas, RivalesFirecrawl],
   template: `
     @let c = extra.competencia()[site()];
     <section class="card top">
       <div>
         <h2 class="card-title">Quién sale por delante de ti</h2>
-        <p class="small muted">Se revisa cada lunes buscando en Google tus búsquedas principales desde Madrid.
+        <p class="small muted">Se revisa cada lunes buscando en Google tus búsquedas principales desde Madrid, y a la vez se preparan las respuestas a las preguntas de la gente.
           @if (c) { Última revisión {{ ago(c.actualizado) }}. }
           Rivales que ya conoces: {{ conocidos().length ? conocidos().join(', ') : 'ninguno apuntado' }}.</p>
       </div>
@@ -63,10 +65,12 @@ const TIENE: Record<string, string> = { si: 'Sí', no: 'No', parcial: 'A medias'
         <p class="small muted">«¿?» significa que no se pudo comprobar en su web.</p>
       </section>
     }
+    <app-rivales-firecrawl [site]="site()" />
+    <app-vista-preguntas [site]="site()" />
   `,
   styles: `
     :host { display: flex; flex-direction: column; gap: var(--gap); }
-    .top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; border-top: 4px solid var(--sec-competencia); }
+    .top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; }
     .top > div { flex: 1 1 280px; }
     .top p { margin: 4px 0 0; line-height: 1.5; }
     .err { flex-basis: 100%; margin: 0; }

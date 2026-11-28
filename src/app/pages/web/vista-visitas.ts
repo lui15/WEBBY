@@ -5,6 +5,7 @@ import { WebExtraService } from '../../core/web-extra.service';
 import { PERIODO, WebDataService } from '../../core/web-data.service';
 import { Flecha } from '../../shared/flecha';
 import { MetricCard } from '../../shared/metric-card';
+import { PostHogPanel } from './posthog-panel';
 import { SinConectar } from '../../shared/sin-conectar';
 
 const EVENTOS: { id: string; nombre: string; ayuda: string; presupuesto: boolean }[] = [
@@ -22,7 +23,7 @@ const CANAL: Record<string, string> = {
 
 @Component({
   selector: 'app-vista-visitas',
-  imports: [MetricCard, SinConectar, Flecha],
+  imports: [MetricCard, SinConectar, Flecha, PostHogPanel],
   template: `
     @let d = web.datos(site());
     @let det = extra.detalle()[site()]?.datos;
@@ -106,6 +107,7 @@ const CANAL: Record<string, string> = {
         motivo="Llamadas, solicitudes de ruta, visitas a la ficha y reseñas. Google solo da acceso a su API cuando la ficha lleva 60 días verificada."
         [pasos]="['El 18 de enero te llega un aviso con el formulario ya preparado para pedir el acceso a Google.', 'Antes, añade lpichardosanchez2@gmail.com como propietario de las 3 fichas.']" />
     }
+    <app-posthog-panel [site]="site()" />
   `,
   styles: `
     :host { display: flex; flex-direction: column; gap: var(--gap); }
