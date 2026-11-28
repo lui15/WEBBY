@@ -19,12 +19,12 @@ import {
 
 export const SITES: Site[] = [
   {
-    id: 'obralocal',
-    nombre: 'ObraLocal',
-    dominio: 'obralocalmadrid.es',
-    servicio: 'Reformas',
-    colorVar: '--obralocal',
-    softVar: '--soft-orange',
+    id: 'armamuebles',
+    nombre: 'ArmaMuebles',
+    dominio: 'armamuebles.es',
+    servicio: 'Montaje de muebles',
+    colorVar: '--armamuebles',
+    softVar: '--armamuebles-soft',
   },
   {
     id: 'mudanzas',
@@ -32,15 +32,15 @@ export const SITES: Site[] = [
     dominio: 'mudanzas360.es',
     servicio: 'Mudanzas',
     colorVar: '--mudanzas',
-    softVar: '--soft-blue',
+    softVar: '--mudanzas-soft',
   },
   {
-    id: 'armamuebles',
-    nombre: 'ArmaMuebles',
-    dominio: 'armamuebles.es',
-    servicio: 'Montaje de muebles',
-    colorVar: '--armamuebles',
-    softVar: '--soft-green',
+    id: 'obralocal',
+    nombre: 'ObraLocal Madrid',
+    dominio: 'obralocalmadrid.es',
+    servicio: 'Reformas',
+    colorVar: '--obralocal',
+    softVar: '--obralocal-soft',
   },
 ];
 

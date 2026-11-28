@@ -10,6 +10,8 @@ const SCOPES = [
   'email',
   'https://www.googleapis.com/auth/webmasters.readonly',
   'https://www.googleapis.com/auth/analytics.readonly',
+  // Para enviar el informe diario en PDF a tu propio correo.
+  'https://www.googleapis.com/auth/gmail.send',
 ];
 const SUPABASE_URL = Deno.env.get('SUPABASE_URL')!;
 // Google vuelve a tu propio dominio; Vercel lo reenvía a esta función (public/vercel.json).

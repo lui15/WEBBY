@@ -150,6 +150,8 @@ export class DataService {
     return AGENTS.map((a) => ({ ...a, avisos: unread.filter((u) => u.agentId === a.id).length }));
   }
   readonly reports = signal<WeeklyReport[]>([]);
+  /** Sube cada vez que se pulsa Actualizar: las pantallas de cada web recargan sus datos. */
+  readonly webVersion = signal(0);
   private readonly _avisos = signal<Aviso[]>([]);
   readonly avisos = this._avisos.asReadonly();
   readonly unreadAvisos = computed(() => this._avisos().filter((a) => !a.leido).length);
@@ -602,6 +604,8 @@ export class DataService {
       const err = this.google().estado === 'conectado' ? await this.syncNow(5) : null;
       if (!err) await this.loadAll();
       await this.refreshPrs();
+      // Que las pantallas de cada web vuelvan a leer sus datos.
+      this.webVersion.update((v) => v + 1);
       return err;
     } finally {
       this.refreshing.set(false);

@@ -42,7 +42,7 @@
   --font-body: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
   --font-mono: ui-monospace, 'SFMono-Regular', 'Cascadia Code', Consolas, monospace;
 
-  --radius-card: 18px;
+  --radius-card: 20px;
   --radius-chip: 18px;
   --radius-btn: 14px;
   --gutter: 20px;
@@ -161,8 +161,6 @@ button { font: inherit; color: inherit; }
 .label {
   font-size: 11px;
   font-weight: 600;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
   color: var(--muted);
 }
 
@@ -359,3 +357,54 @@ ion-app {
   padding-right: var(--sar);
   background: var(--bg);
 }
+
+
+/* ==========================================================
+   Fase 1 · Colores de marca de cada web y de cada sección.
+   --x       relleno (barras, iconos, puntos, fondos)
+   --x-text  el mismo color con contraste 4,5:1 para texto
+   ========================================================== */
+:root {
+  --armamuebles: #72A91F;  --armamuebles-text: #4A7311;  --armamuebles-soft: #F1F8E6;
+  --mudanzas: #0789E8;     --mudanzas-text: #0565AE;     --mudanzas-soft: #E7F3FD;
+  --obralocal: #0B3D86;    --obralocal-text: #0B3D86;    --obralocal-soft: #E6EEFB;
+  --chart-armamuebles: #72A91F; --chart-mudanzas: #0789E8; --chart-obralocal: #0B3D86;
+
+  --sec-google: #2563EB;      --sec-google-soft: #EAF0FE;
+  --sec-visitas: #0B8A7B;     --sec-visitas-soft: #E6F5F3;
+  --sec-anuncios: #D9650F;    --sec-anuncios-soft: #FDF0E6;
+  --sec-competencia: #7C3AED; --sec-competencia-soft: #F2ECFE;
+  --sec-preguntas: #C2255C;   --sec-preguntas-soft: #FCEBF1;
+  --sec-historial: #4338CA;   --sec-historial-soft: #ECEBFB;
+  --sec-anuncios-text: #B4500A;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme='light']) {
+    --armamuebles: #8CC63F;  --armamuebles-text: #A6D96A;  --armamuebles-soft: #1E2A12;
+    --mudanzas: #2FA3FF;     --mudanzas-text: #6BBDFF;     --mudanzas-soft: #0E2235;
+    --obralocal: #3D7BFF;    --obralocal-text: #84AEFF;    --obralocal-soft: #121D36;
+    --chart-armamuebles: #8CC63F; --chart-mudanzas: #2FA3FF; --chart-obralocal: #3D7BFF;
+    --sec-google: #7AA7FF;      --sec-google-soft: #17213A;
+    --sec-visitas: #3DD9C1;     --sec-visitas-soft: #10302B;
+    --sec-anuncios: #FFB020;    --sec-anuncios-soft: #33250C;
+    --sec-competencia: #B79BFF; --sec-competencia-soft: #251C3D;
+    --sec-preguntas: #FF7BA8;   --sec-preguntas-soft: #3A1726;
+    --sec-historial: #A5A8FF;   --sec-historial-soft: #1E1F3D;
+    --sec-anuncios-text: #FFB020;
+  }
+}
+:root[data-theme='dark'] {
+  --armamuebles: #8CC63F;  --armamuebles-text: #A6D96A;  --armamuebles-soft: #1E2A12;
+  --mudanzas: #2FA3FF;     --mudanzas-text: #6BBDFF;     --mudanzas-soft: #0E2235;
+  --obralocal: #3D7BFF;    --obralocal-text: #84AEFF;    --obralocal-soft: #121D36;
+  --chart-armamuebles: #8CC63F; --chart-mudanzas: #2FA3FF; --chart-obralocal: #3D7BFF;
+  --sec-google: #7AA7FF;      --sec-google-soft: #17213A;
+  --sec-visitas: #3DD9C1;     --sec-visitas-soft: #10302B;
+  --sec-anuncios: #FFB020;    --sec-anuncios-soft: #33250C;
+  --sec-competencia: #B79BFF; --sec-competencia-soft: #251C3D;
+  --sec-preguntas: #FF7BA8;   --sec-preguntas-soft: #3A1726;
+  --sec-historial: #A5A8FF;   --sec-historial-soft: #1E1F3D;
+  --sec-anuncios-text: #FFB020;
+}
+/* Títulos y cifras en Space Grotesk */
+h1, h2, h3, .num { font-family: var(--font-title); }
